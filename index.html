@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пульс — Дизайн-студия графики, брендинга и презентаций</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифта Inter и Manrope для выразительных заголовков -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0D13',
+                        surface: '#121620',
+                        surfaceLight: '#1A202E',
+                        pulseCoral: '#FF4D6D',
+                        pulseIndigo: '#6366F1',
+                        pulseViolet: '#8B5CF6',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'dash': 'dash 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        dash: {
+                            '0%': { strokeDashoffset: '300' },
+                            '100%': { strokeDashoffset: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0D13;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Стеклянный эффект карточек */
+        .glass-card {
+            background: rgba(18, 22, 32, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 77, 109, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(255, 77, 109, 0.15), 0 10px 25px -10px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Градиентный текст */
+        .text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 20%, #FF4D6D 65%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Кнопка с градиентом и свечением */
+        .btn-primary {
+            background: linear-gradient(135deg, #FF4D6D 0%, #6366F1 100%);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 28px rgba(255, 77, 109, 0.45);
+            transform: translateY(-1px);
+        }
+
+        /* Фоновая сетка */
+        .bg-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D13;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23293A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF4D6D;
+        }
+
+        /* Анимация линии пульса */
+        .pulse-path {
+            stroke-dasharray: 300;
+            animation: dash 3.5s linear infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pulseCoral selection:text-white">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 border-b border-white/5 bg-obsidian/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип "Пульс" -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pulseCoral to-pulseIndigo p-[1.5px] shadow-lg shadow-pulseCoral/20">
+                        <div class="w-full h-full bg-obsidian rounded-[10.5px] flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white group-hover:scale-110 transition-transform" viewBox="0 0 32 32" fill="none">
+                                <path d="M3 17H8.5L11.5 9L16 23L20.5 13L23 17H29" stroke="url(#logoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="logoGrad" x1="3" y1="16" x2="29" y2="16" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#FF4D6D"/>
+                                        <stop offset="1" stop-color="#6366F1"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="font-display font-extrabold text-2xl tracking-tight text-white">Пульс</span>
+                </a>
+
+                <!-- Навигация (Десктоп) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#services" class="hover:text-white transition-colors">Услуги</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">Портфолио</a>
+                    <a href="#process" class="hover:text-white transition-colors">Этапы работы</a>
+                    <a href="#reviews" class="hover:text-white transition-colors">Отзывы</a>
+                </nav>
+
+                <!-- Кнопка действия + Мобильное меню -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openOrderModal()" class="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
+                        Обсудить проект
+                    </button>
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Открыть меню" class="md:hidden p-2.5 rounded-xl bg-surface border border-white/10 text-slate-300 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-surface px-4 py-5 space-y-3">
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-slate-200 hover:text-pulseCoral">Услуги</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-slate-200 hover:text-pulseCoral">Портфолио</a>
+            <a href="#process" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-slate-200 hover:text-pulseCoral">Этапы работы</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-slate-200 hover:text-pulseCoral">Отзывы</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 bg-grid overflow-hidden">
+        <!-- Фоновые световые пятна -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-pulseCoral/20 rounded-full blur-[130px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-10 right-1/4 w-[28rem] h-[28rem] bg-pulseIndigo/20 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Бейдж -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-300 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-pulseCoral animate-ping"></span>
+                    <span>Дизайн-студия полного цикла • Принимаем заказы на 2026</span>
+                </div>
+
+                <!-- Главный заголовок -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] mb-6">
+                    Дизайн, который задает <span class="text-gradient">ритм вашему бизнесу</span>
+                </h1>
+
+                <!-- Подзаголовок -->
+                <p class="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                    Создаем запоминающиеся логотипы, продуманные брендбуки, продающие презентации и безупречную ретушь изображений, которые выделяют бренд среди конкурентов.
+                </p>
+
+                <!-- Кнопки CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#services" class="w-full sm:w-auto btn-primary text-white font-semibold px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-2">
+                        <span>Выбрать услугу</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all flex items-center justify-center gap-2">
+                        <span>Смотреть работы</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Декоративная визуализация пульс-волны -->
+            <div class="mt-16 max-w-4xl mx-auto relative">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-pulseCoral"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            <span class="ml-2 text-xs font-mono text-slate-400">PULSE_STUDIO // LIVE_METRICS</span>
+                        </div>
+                        <div class="flex items-center gap-6 text-xs sm:text-sm text-slate-300">
+                            <div><strong class="text-white font-bold">240+</strong> проектов</div>
+                            <div><strong class="text-white font-bold">98%</strong> сдано в срок</div>
+                            <div><strong class="text-pulseCoral font-bold">от 24 ч</strong> старт работы</div>
+                        </div>
+                    </div>
+                    <!-- Анимированный SVG график пульса -->
+                    <svg class="w-full h-24 sm:h-32" viewBox="0 0 800 120" fill="none" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="waveLine" x1="0" y1="60" x2="800" y2="60" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#6366F1" stop-opacity="0.2"/>
+                                <stop offset="35%" stop-color="#FF4D6D"/>
+                                <stop offset="70%" stop-color="#8B5CF6"/>
+                                <stop offset="100%" stop-color="#6366F1" stop-opacity="0.2"/>
+                            </linearGradient>
+                            <linearGradient id="waveFill" x1="400" y1="10" x2="400" y2="120" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FF4D6D" stop-opacity="0.22"/>
+                                <stop offset="100%" stop-color="#0B0D13" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 70 H210 L235 45 L260 95 L290 18 L320 105 L348 40 L370 70 H460 L482 50 L505 88 L532 25 L558 92 L580 55 L600 70 H800 V120 H0 Z" fill="url(#waveFill)"/>
+                        <path d="M0 70 H210 L235 45 L260 95 L290 18 L320 105 L348 40 L370 70 H460 L482 50 L505 88 L532 25 L558 92 L580 55 L600 70 H800" stroke="url(#waveLine)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pulse-path"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Заголовок секции -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-pulseCoral font-semibold text-sm uppercase tracking-wider">Направления работы</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Услуги студии</h2>
+                </div>
+
+                <!-- Фильтры категорий -->
+                <div id="categoryFilters" class="flex flex-wrap gap-2 bg-surface p-1.5 rounded-2xl border border-white/10">
+                    <button onclick="filterServices('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-pulseCoral to-pulseIndigo text-white transition-all cursor-pointer">
+                        Все
+                    </button>
+                    <button onclick="filterServices('branding', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer">
+                        Брендинг
+                    </button>
+                    <button onclick="filterServices('graphics', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer">
+                        Графика
+                    </button>
+                    <button onclick="filterServices('presentations', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all cursor-pointer">
+                        Презентации
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сетка карточек услуг (рендерится через JS для гибкой фильтрации и связи с модалкой) -->
+            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Карточки подставляются скриптом -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SHOWCASE ==================== -->
+    <section id="portfolio" class="py-20 lg:py-28 bg-surface/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-pulseIndigo font-semibold text-sm uppercase tracking-wider">Кейсы</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Избранные проекты</h2>
+                </div>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md">
+                    Нажмите на любой кейс, чтобы рассмотреть детали визуального решения и заказать похожий формат.
+                </p>
+            </div>
+
+            <!-- Сетка проектов (6 стильных векторно-градиентных превью) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Проект 1: Логотип -->
+                <div onclick="openPortfolioModal(0)" class="glass-card rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-60 relative bg-gradient-to-br from-[#19142B] via-[#271C47] to-[#FF4D6D]/40 p-6 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-grid opacity-40"></div>
+                        <!-- Векторный логотип-композиция -->
+                        <div class="relative z-10 text-center transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-20 h-20 mx-auto rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-3 shadow-2xl">
+                                <svg class="w-11 h-11 text-white" viewBox="0 0 48 48" fill="none">
+                                    <polygon points="24,6 42,38 6,38" stroke="#FF4D6D" stroke-width="3.5" fill="none"/>
+                                    <circle cx="24" cy="27" r="6" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <span class="font-display font-extrabold text-xl tracking-[0.25em] text-white">KINETIC</span>
+                        </div>
+                        <span class="absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full bg-obsidian/70 text-slate-200 border border-white/10">Логотип</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-pulseCoral transition-colors">Логотип для IT-платформы Kinetic</h3>
+                        <p class="text-slate-400 text-sm mt-2">Минималистичный геометрический знак, адаптивная фавиконка и шрифтовая пара.</p>
+                    </div>
+                </div>
+
+                <!-- Проект 2: Брендбук -->
+                <div onclick="openPortfolioModal(1)" class="glass-card rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-60 relative bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#6366F1]/50 p-6 flex items-center justify-center overflow-hidden">
+                        <!-- Композиция страниц брендбука -->
+                        <div class="relative w-full max-w-[240px] h-36 transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute left-0 top-2 w-32 h-32 rounded-2xl bg-slate-900 border border-white/15 p-3 shadow-xl -rotate-6">
+                                <div class="text-[10px] font-mono text-pulseIndigo mb-2">PALETTE // 01</div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <div class="h-8 rounded-lg bg-[#6366F1]"></div>
+                                    <div class="h-8 rounded-lg bg-[#FF4D6D]"></div>
+                                    <div class="h-8 rounded-lg bg-[#0F172A] border border-white/10"></div>
+                                    <div class="h-8 rounded-lg bg-[#F8FAFC]"></div>
+                                </div>
+                            </div>
+                            <div class="absolute right-0 top-0 w-36 h-36 rounded-2xl bg-white text-slate-950 p-4 shadow-2xl rotate-3 flex flex-col justify-between">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Brandbook</span>
+                                <div>
+                                    <div class="font-display font-extrabold text-2xl leading-none">Aa Bb</div>
+                                    <div class="text-[11px] text-slate-600 mt-1">Manrope & Inter</div>
+                                </div>
+                                <div class="h-1.5 w-12 rounded-full bg-pulseCoral"></div>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full bg-obsidian/70 text-slate-200 border border-white/10">Брендбук</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-pulseCoral transition-colors">Айдентика кофейни «Aroma Lab»</h3>
+                        <p class="text-slate-400 text-sm mt-2">Гайдлайн на 42 страницы: цвета, типографика, стаканчики, вывески и мерч.</p>
+                    </div>
+                </div>
+
+                <!-- Проект 3: Презентация -->
+                <div onclick="openPortfolioModal(2)" class="glass-card rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-60 relative bg-gradient-to-br from-[#18181B] via-[#27272A] to-[#8B5CF6]/40 p-6 flex items-center justify-center overflow-hidden">
+                        <!-- Макет слайда презентации -->
+                        <div class="w-full max-w-[260px] rounded-2xl bg-[#0D1017] border border-white/15 p-4 shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-semibold text-pulseCoral uppercase">Seed Pitch Deck</span>
+                                <span class="text-[10px] text-slate-500">04 / 15</span>
+                            </div>
+                            <div class="text-sm font-display font-bold text-white mb-3">Рост выручки +340% за год</div>
+                            <!-- Инфографика -->
+                            <div class="flex items-end gap-2 h-16 pt-2">
+                                <div class="w-1/4 bg-white/10 rounded-t-md h-6"></div>
+                                <div class="w-1/4 bg-white/20 rounded-t-md h-9"></div>
+                                <div class="w-1/4 bg-pulseIndigo rounded-t-md h-12"></div>
+                                <div class="w-1/4 bg-gradient-to-t from-pulseCoral to-pulseViolet rounded-t-md h-16"></div>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full bg-obsidian/70 text-slate-200 border border-white/10">Презентации</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-pulseCoral transition-colors">Инвест-презентация для FinTech</h3>
+                        <p class="text-slate-400 text-sm mt-2">15 слайдов в Figma и PowerPoint с кастомной инфографикой, помогли привлечь $450K.</p>
+                    </div>
+                </div>
+
+                <!-- Проект 4: Редактор изображений и ретушь (До / После) -->
+                <div onclick="openPortfolioModal(3)" class="glass-card rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-60 relative bg-gradient-to-r from-slate-800 via-slate-900 to-rose-950 p-6 flex items-center justify-center overflow-hidden">
+                        <div class="w-full max-w-[250px] h-36 rounded-2xl overflow-hidden border border-white/15 relative flex shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                            <!-- Левая часть "ДО" -->
+                            <div class="w-1/2 bg-slate-700/80 p-3 flex flex-col justify-between border-r-2 border-pulseCoral relative">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-black/50 text-slate-300 w-fit">ДО</span>
+                                <div class="w-12 h-12 mx-auto rounded-full bg-slate-500/60 blur-[1px]"></div>
+                                <span class="text-[9px] text-slate-400 text-center">Исходник RAW</span>
+                            </div>
+                            <!-- Правая часть "ПОСЛЕ" -->
+                            <div class="w-1/2 bg-gradient-to-br from-pulseIndigo/40 to-pulseCoral/40 p-3 flex flex-col justify-between relative">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-pulseCoral text-white w-fit ml-auto">ПОСЛЕ</span>
+                                <div class="w-12 h-12 mx-auto rounded-full bg-gradient-to-tr from-pulseCoral to-amber-300 shadow-lg shadow-pulseCoral/50"></div>
+                                <span class="text-[9px] text-white font-medium text-center">Ретушь + Свет</span>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full bg-obsidian/70 text-slate-200 border border-white/10">Ретушь и графика</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-pulseCoral transition-colors">Предметная ретушь для маркетплейсов</h3>
+                        <p class="text-slate-400 text-sm mt-2">Обтравка, цветокоррекция, блики, тени и инфографика карточек для Ozon и WB.</p>
+                    </div>
+                </div>
+
+                <!-- Проект 5: Соцсети и YouTube -->
+                <div onclick="openPortfolioModal(4)" class="glass-card rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-60 relative bg-gradient-to-br from-[#1E1B4B] via-[#31102F] to-[#0B0D13] p-6 flex items-center justify-center overflow-hidden">
+                        <div class="w-full max-w-[250px] rounded-2xl bg-obsidian/90 border border-white/15 p-3.5 shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="h-24 rounded-xl bg-gradient-to-r from-pulseCoral to-pulseIndigo p-3 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[9px] font-bold uppercase bg-black/30 px-2 py-0.5 rounded text-white">Новый выпуск</span>
+                                    <div class="font-display font-extrabold text-sm text-white mt-1 leading-tight">КАК СОЗДАТЬ<br>СИЛЬНЫЙ БРЕНД</div>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white text-pulseCoral flex items-center justify-center shadow-lg">
+                                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 mt-3">
+                                <div class="w-6 h-6 rounded-full bg-pulseViolet"></div>
+                                <div class="h-2.5 w-28 rounded bg-white/20"></div>
+                                <span class="ml-auto text-[10px] text-emerald-400 font-semibold">CTR 11.4%</span>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full bg-obsidian/70 text-slate-200 border border-white/10">Соцсети и YouTube</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-pulseCoral transition-colors">Упаковка техно-канала на YouTube</h3>
+                        <p class="text-slate-400 text-sm mt-2">Шапка, аватар, шаблоны кликабельных обложек и графические плашки для видео.</p>
+                    </div>
+                </div>
+
+                <!-- Проект 6: Полиграфия и упаковка -->
+                <div onclick="openPortfolioModal(5)" class="glass-card rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-60 relative bg-gradient-to-br from-[#141E26] via-[#1C2833] to-[#FF4D6D]/30 p-6 flex items-center justify-center overflow-hidden">
+                        <div class="relative flex items-center justify-center transform group-hover:scale-105 transition-transform duration-500">
+                            <div class="w-28 h-36 rounded-2xl bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 p-3 shadow-2xl flex flex-col justify-between">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[9px] font-extrabold tracking-widest">PURE</span>
+                                    <span class="w-2 h-2 rounded-full bg-pulseCoral"></span>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-xs font-display font-extrabold">SERUM 04</div>
+                                    <div class="text-[9px] text-slate-500">30 ml / 1.0 fl.oz</div>
+                                </div>
+                                <div class="h-6 rounded-lg bg-slate-900 text-white text-[8px] flex items-center justify-center font-mono">PRINT READY CMYK</div>
+                            </div>
+                        </div>
+                        <span class="absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-full bg-obsidian/70 text-slate-200 border border-white/10">Полиграфия</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-pulseCoral transition-colors">Дизайн упаковки косметики «Pure»</h3>
+                        <p class="text-slate-400 text-sm mt-2">Разработка этикеток, коробок и макетов с вырубкой и тиснением фольгой.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WORK PROCESS ==================== -->
+    <section id="process" class="py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-pulseCoral font-semibold text-sm uppercase tracking-wider">Прозрачный процесс</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">Как мы работаем</h2>
+                <p class="text-slate-400 mt-3 text-base">Четкие этапы без хаоса и срывов дедлайнов — вы видите прогресс на каждом шаге.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Шаг 1 -->
+                <div class="glass-card rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-pulseCoral/15 border border-pulseCoral/30 text-pulseCoral font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                        01
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Бриф и задача</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Созваниваемся или переписываемся в мессенджере, фиксируем цели бизнеса, аудиторию, референсы и точные сроки.
+                    </p>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="glass-card rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-pulseIndigo/15 border border-pulseIndigo/30 text-pulseIndigo font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                        02
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Концепция</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Предлагаем 2–3 визуальных направления на выбор с объяснением композиции, шрифтов и цветовых решений.
+                    </p>
+                </div>
+
+                <!-- Шаг 3 -->
+                <div class="glass-card rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-pulseViolet/15 border border-pulseViolet/30 text-pulseViolet font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                        03
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Правки и детализация</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Доводим выбранный концепт до идеала, тестируем на реальных носителях и вносим до 3 итераций правок бесплатно.
+                    </p>
+                </div>
+
+                <!-- Шаг 4 -->
+                <div class="glass-card rounded-3xl p-7 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                        04
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Передача исходников</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Передаем структурированный архив со всеми форматами: вектор (SVG, AI, EPS), Figma, PDF для печати и PNG/WebP.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REVIEWS SECTION ==================== -->
+    <section id="reviews" class="py-20 lg:py-24 bg-surface/30 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-pulseIndigo font-semibold text-sm uppercase tracking-wider">Доверие клиентов</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">Отзывы о студии «Пульс»</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        «Заказывали логотип и брендбук для нового медицинского центра. Ребята попали в точку со второй концепции. Все исходники передали в идеальном порядке».
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pulseCoral to-pulseIndigo flex items-center justify-center font-bold text-sm">АК</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Алексей Ковалев</div>
+                            <div class="text-xs text-slate-400">Основатель MedLine</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        «Сделали питч-дек на 18 слайдов за 4 дня перед встречей с инвесторами. Визуализация метрик и графиков на высочайшем уровне — раунд закрыт!»
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pulseIndigo to-emerald-400 flex items-center justify-center font-bold text-sm">МС</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Марина Соколова</div>
+                            <div class="text-xs text-slate-400">CEO CloudFlow</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="flex items-center gap-1 text-amber-400 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        «Регулярно отдаем в Пульс ретушь фото и инфографику для маркетплейсов. CTR карточек вырос почти в два раза после обновления дизайна».
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pulseViolet to-pulseCoral flex items-center justify-center font-bold text-sm">ДВ</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Дмитрий Воронов</div>
+                            <div class="text-xs text-slate-400">Бренд-менеджер UrbanGear</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Финальный баннер призыва к действию -->
+            <div class="mt-20 rounded-3xl bg-gradient-to-r from-pulseCoral/20 via-surfaceLight to-pulseIndigo/20 border border-white/10 p-8 sm:p-12 text-center relative overflow-hidden">
+                <h3 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">Готовы запустить визуальное обновление?</h3>
+                <p class="text-slate-300 max-w-xl mx-auto mb-8 text-sm sm:text-base">
+                    Оставьте заявку за 30 секунд — мы рассчитаем точную стоимость и предложим идеи для вашего проекта уже сегодня.
+                </p>
+                <button onclick="openOrderModal()" class="btn-primary text-white font-semibold px-8 py-4 rounded-2xl text-base cursor-pointer">
+                    Заказать услугу
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-white/10 bg-obsidian py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/5">
+                <!-- Лого и слоган -->
+                <div>
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-pulseCoral to-pulseIndigo flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none">
+                                <path d="M3 17H8.5L11.5 9L16 23L20.5 13L23 17H29" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Пульс</span>
+                    </a>
+                    <p class="text-slate-400 text-sm mt-3 max-w-xs">
+                        Дизайн-студия: логотипы, айдентика, ретушь изображений и презентации для бизнеса.
+                    </p>
+                </div>
+
+                <!-- Быстрые ссылки -->
+                <div class="flex flex-wrap gap-6 text-sm text-slate-400">
+                    <a href="#services" class="hover:text-white transition-colors">Услуги</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">Портфолио</a>
+                    <a href="#process" class="hover:text-white transition-colors">Этапы работы</a>
+                    <a href="#reviews" class="hover:text-white transition-colors">Отзывы</a>
+                </div>
+
+                <!-- Кнопки быстрой связи -->
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="openOrderModal('Разработка логотипа')" class="px-4 py-2 rounded-xl bg-surface hover:bg-surfaceLight border border-white/10 text-xs font-semibold text-white transition-colors cursor-pointer">
+                        Telegram
+                    </button>
+                    <a href="#portfolio" class="px-4 py-2 rounded-xl bg-surface hover:bg-surfaceLight border border-white/10 text-xs font-semibold text-white transition-colors">
+                        Behance
+                    </a>
+                    <a href="mailto:hello@pulse-design.ru" class="px-4 py-2 rounded-xl bg-surface hover:bg-surfaceLight border border-white/10 text-xs font-semibold text-white transition-colors">
+                        hello@pulse-design.ru
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Дизайн-студия «Пульс». Все права защищены.</p>
+                <p>Сделано с точностью до пикселя</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ИНТЕРАКТИВНОЕ МОДАЛЬНОЕ ОКНО ЗАКАЗА ==================== -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-surface border border-white/15 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+            <!-- Кнопка закрытия -->
+            <button onclick="closeOrderModal()" aria-label="Закрыть окно" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer">
+                ✕
+            </button>
+
+            <!-- Состояние формы заказа -->
+            <div id="orderFormContainer">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-pulseCoral uppercase tracking-wider mb-1">
+                    <span>Быстрый расчет и старт</span>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">Заказать услугу</h3>
+                <p class="text-slate-400 text-sm mb-6">Заполните детали задачи, и арт-директор свяжется с вами в течение 20 минут.</p>
+
+                <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                    <!-- Выбор услуги -->
+                    <div>
+                        <label for="serviceSelect" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Выберите услугу</label>
+                        <select id="serviceSelect" onchange="updatePriceEstimate()" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-pulseCoral">
+                            <option value="Разработка логотипа" data-price="15000">Разработка логотипа (от 15 000 ₽)</option>
+                            <option value="Брендбук и айдентика" data-price="45000">Брендбук и айдентика (от 45 000 ₽)</option>
+                            <option value="Редактор изображений и ретушь" data-price="2500">Редактор изображений и ретушь (от 2 500 ₽)</option>
+                            <option value="Дизайн презентаций" data-price="18000">Дизайн презентаций (от 18 000 ₽)</option>
+                            <option value="Оформление соцсетей и YouTube" data-price="12000">Оформление соцсетей и YouTube (от 12 000 ₽)</option>
+                            <option value="Полиграфия и упаковка" data-price="14000">Полиграфия и упаковка (от 14 000 ₽)</option>
+                        </select>
+                    </div>
+
+                    <!-- Срочность / Тариф (интерактивный калькулятор) -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Срочность и объем</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="urgency" value="1" checked onchange="updatePriceEstimate()" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-white/10 bg-obsidian text-center peer-checked:border-pulseCoral peer-checked:bg-pulseCoral/10 transition-all">
+                                    <div class="text-xs font-semibold text-white">Стандарт</div>
+                                    <div class="text-[10px] text-slate-400">Обычный срок</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="urgency" value="1.35" onchange="updatePriceEstimate()" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-white/10 bg-obsidian text-center peer-checked:border-pulseCoral peer-checked:bg-pulseCoral/10 transition-all">
+                                    <div class="text-xs font-semibold text-white">Срочно</div>
+                                    <div class="text-[10px] text-pulseCoral">×1.35 (в 2 раза быстрее)</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="urgency" value="1.7" onchange="updatePriceEstimate()" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-white/10 bg-obsidian text-center peer-checked:border-pulseCoral peer-checked:bg-pulseCoral/10 transition-all">
+                                    <div class="text-xs font-semibold text-white">Максимум</div>
+                                    <div class="text-[10px] text-pulseIndigo">Все исходники + VIP</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Блок предварительного расчета -->
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-pulseCoral/10 to-pulseIndigo/10 border border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-300">Ориентировочная стоимость:</span>
+                        <span id="estimatedPrice" class="font-display font-extrabold text-lg text-white">от 15 000 ₽</span>
+                    </div>
+
+                    <!-- Имя и Контакт -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="clientName" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Ваше имя *</label>
+                            <input id="clientName" type="text" required placeholder="Например, Александр" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-pulseCoral">
+                        </div>
+                        <div>
+                            <label for="clientContact" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Telegram / WhatsApp / Email *</label>
+                            <input id="clientContact" type="text" required placeholder="@username или +7..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-pulseCoral">
+                        </div>
+                    </div>
+
+                    <!-- Описание задачи -->
+                    <div>
+                        <label for="projectDesc" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Кратко о проекте</label>
+                        <textarea id="projectDesc" rows="3" placeholder="Опишите нишу, пожелания по стилю или прикрепите ссылку на референсы..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-pulseCoral resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary text-white font-semibold py-4 rounded-2xl text-base cursor-pointer">
+                        Отправить заявку
+                    </button>
+                    <p class="text-[11px] text-center text-slate-500">Нажимая кнопку, вы соглашаетесь на обработку контактных данных.</p>
+                </form>
+            </div>
+
+            <!-- Состояние успешной отправки заявки -->
+            <div id="orderSuccessContainer" class="hidden text-center py-6">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-5 text-3xl">
+                    ✓
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-white mb-2">Заявка принята в работу!</h3>
+                <p class="text-slate-400 text-sm mb-6">Мы уже получили детали вашего проекта и скоро напишем вам.</p>
+                
+                <!-- Сводка заказа -->
+                <div id="orderSummaryBox" class="text-left bg-obsidian border border-white/10 rounded-2xl p-4 space-y-2 text-sm mb-6">
+                    <!-- Заполняется скриптом -->
+                </div>
+
+                <button onclick="closeOrderModal()" class="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-colors cursor-pointer">
+                    Вернуться на сайт
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ПРЕДПРОСМОТРА ПОРТФОЛИО ==================== -->
+    <div id="portfolioModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-surface border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closePortfolioModal()" aria-label="Закрыть предпросмотр" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer">
+                ✕
+            </button>
+            <div id="portfolioModalContent">
+                <!-- Заполняется через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // База данных услуг студии "Пульс"
+        const servicesData = [
+            {
+                id: 'logo',
+                category: 'branding',
+                categoryLabel: 'Брендинг',
+                title: 'Разработка логотипа',
+                description: 'Уникальный знак и шрифтовая композиция, подбор цветовой палитры, 3 концепции на выбор и векторные исходники (SVG, AI, EPS).',
+                timeline: '3–5 дней',
+                price: 15000,
+                priceFormatted: 'от 15 000 ₽',
+                icon: `<svg class="w-6 h-6 text-pulseCoral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`
+            },
+            {
+                id: 'brandbook',
+                category: 'branding',
+                categoryLabel: 'Брендинг',
+                title: 'Брендбук и айдентика',
+                description: 'Полное руководство по стилю: правила использования логотипа, фирменные цвета, шрифты, паттерны, носители и гайдлайны.',
+                timeline: '7–14 дней',
+                price: 45000,
+                priceFormatted: 'от 45 000 ₽',
+                icon: `<svg class="w-6 h-6 text-pulseIndigo" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>`
+            },
+            {
+                id: 'retouch',
+                category: 'graphics',
+                categoryLabel: 'Графика',
+                title: 'Редактор изображений и ретушь',
+                description: 'Глубокая цветокоррекция, аккуратная обтравка, фотоманипуляции, удаление дефектов и подготовка карточек для маркетплейсов и соцсетей.',
+                timeline: '1–2 дня',
+                price: 2500,
+                priceFormatted: 'от 2 500 ₽',
+                icon: `<svg class="w-6 h-6 text-pulseCoral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`
+            },
+            {
+                id: 'presentations',
+                category: 'presentations',
+                categoryLabel: 'Презентации',
+                title: 'Дизайн презентаций',
+                description: 'Продающие питч-деки для инвесторов, коммерческие предложения, маркетинг-киты и инфографика в Figma или PowerPoint.',
+                timeline: '3–6 дней',
+                price: 18000,
+                priceFormatted: 'от 18 000 ₽',
+                icon: `<svg class="w-6 h-6 text-pulseViolet" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>`
+            },
+            {
+                id: 'smm',
+                category: 'graphics',
+                categoryLabel: 'Графика',
+                title: 'Оформление соцсетей и YouTube',
+                description: 'Кликабельные обложки, превью видео, баннеры для Telegram, ВК и YouTube, единый визуальный стиль канала и шаблоны постов.',
+                timeline: '2–4 дня',
+                price: 12000,
+                priceFormatted: 'от 12 000 ₽',
+                icon: `<svg class="w-6 h-6 text-pulseIndigo" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`
+            },
+            {
+                id: 'print',
+                category: 'branding',
+                categoryLabel: 'Брендинг',
+                title: 'Полиграфия и упаковка',
+                description: 'Дизайн визиток, буклетов, каталогов, этикеток и коробок с профессиональной допечатной подготовкой (CMYK, вылеты, контуры высечки).',
+                timeline: '4–7 дней',
+                price: 14000,
+                priceFormatted: 'от 14 000 ₽',
+                icon: `<svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`
+            }
+        ];
+
+        // Данные кейсов портфолио для модального предпросмотра
+        const portfolioCases = [
+            {
+                tag: 'Логотип',
+                title: 'Логотип для IT-платформы Kinetic',
+                serviceName: 'Разработка логотипа',
+                client: 'Kinetic Cloud Systems',
+                task: 'Создать технологичный и легко масштабируемый знак, который одинаково четко читается на иконке мобильного приложения и на выставочном стенде.',
+                result: 'Разработан геометрический знак на основе модульной сетки, подобран акцентный кораллово-фиолетовый градиент и передан полный пакет векторных файлов.'
+            },
+            {
+                tag: 'Брендбук',
+                title: 'Айдентика сети кофеен «Aroma Lab»',
+                serviceName: 'Брендбук и айдентика',
+                client: 'Aroma Lab Specialty',
+                task: 'Объединить 6 точек в единую визуальную систему с акцентом на крафтовость и современный минимализм.',
+                result: 'Собран гайдлайн на 42 страницы: правила верстки, фирменные стаканчики, форма бариста, навигация в зале и шаблоны для соцсетей.'
+            },
+            {
+                tag: 'Презентации',
+                title: 'Инвест-презентация для FinTech стартапа',
+                serviceName: 'Дизайн презентаций',
+                client: 'PayPulse Analytics',
+                task: 'Переупаковать сложный технический документ на 30 листов в лаконичный и убедительный питч-дек для венчурных фондов.',
+                result: 'Создано 15 слайдов с авторской инфографикой и акцентами на ключевых метриках роста. Клиент успешно закрыл раунд инвестиций на $450 000.'
+            },
+            {
+                tag: 'Ретушь и графика',
+                title: 'Предметная ретушь для маркетплейсов',
+                serviceName: 'Редактор изображений и ретушь',
+                client: 'Aura Audio',
+                task: 'Подготовить серию студийных снимков беспроводных наушников: убрать пыль и блики, выровнять цвет, создать продающие слайды с преимуществами.',
+                result: 'Выполнена журнальная ретушь 24 фотографий и оформлены карточки для Ozon и Wildberries. Конверсия в корзину выросла на 38%.'
+            },
+            {
+                tag: 'Соцсети и YouTube',
+                title: 'Упаковка техно-канала на YouTube',
+                serviceName: 'Оформление соцсетей и YouTube',
+                client: 'Канал «Цифровой Код»',
+                task: 'Повысить кликабельность (CTR) видеороликов и привести визуал канала к единому узнаваемому стилю.',
+                result: 'Разработан баннер канала, система контрастных обложек с крупной типографикой и анимированные плашки. Средний CTR вырос с 5.2% до 11.4%.'
+            },
+            {
+                tag: 'Полиграфия',
+                title: 'Дизайн упаковки уходовой косметики «Pure»',
+                serviceName: 'Полиграфия и упаковка',
+                client: 'Pure Botanica',
+                task: 'Разработать премиальную этикетку и коробку для линейки сывороток с учетом требований типографии к тиснению фольгой.',
+                result: 'Подготовлены макеты для 6 SKU с точными контурами высечки, выборочным УФ-лаком и корректными цветовыми профилями CMYK.'
+            }
+        ];
+
+        // Рендер карточек услуг
+        function renderServices(filter = 'all') {
+            const grid = document.getElementById('servicesGrid');
+            const filtered = filter === 'all' 
+                ? servicesData 
+                : servicesData.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(service => `
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                ${service.icon}
+                            </div>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">
+                                ${service.categoryLabel}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-pulseCoral transition-colors">
+                            ${service.title}
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            ${service.description}
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between py-4 border-t border-white/10 text-sm">
+                            <div>
+                                <span class="text-slate-500 block text-xs">Срок работы</span>
+                                <span class="text-slate-200 font-medium">${service.timeline}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-slate-500 block text-xs">Стоимость</span>
+                                <span class="font-display font-extrabold text-lg text-white">${service.priceFormatted}</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openOrderModal('${service.title}')" class="w-full mt-2 py-3.5 px-5 rounded-xl bg-white/5 hover:bg-gradient-to-r hover:from-pulseCoral hover:to-pulseIndigo border border-white/10 hover:border-transparent text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Заказать услугу</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Фильтрация услуг по категориям
+        function filterServices(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-pulseCoral', 'to-pulseIndigo', 'text-white', 'font-semibold');
+                btn.classList.add('text-slate-400', 'font-medium');
+            });
+
+            btnElement.classList.remove('text-slate-400', 'font-medium');
+            btnElement.classList.add('bg-gradient-to-r', 'from-pulseCoral', 'to-pulseIndigo', 'text-white', 'font-semibold');
+
+            renderServices(category);
+        }
+
+        // Управление мобильным меню
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Открытие модального окна заказа с предвыбором услуги
+        function openOrderModal(serviceTitle = '') {
+            const modal = document.getElementById('orderModal');
+            const formContainer = document.getElementById('orderFormContainer');
+            const successContainer = document.getElementById('orderSuccessContainer');
+            const select = document.getElementById('serviceSelect');
+
+            // Сбрасываем состояние на форму
+            formContainer.classList.remove('hidden');
+            successContainer.classList.add('hidden');
+
+            if (serviceTitle) {
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value === serviceTitle) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            updatePriceEstimate();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закрытие модального окна заказа
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Калькулятор ориентировочной стоимости в модальном окне
+        function updatePriceEstimate() {
+            const select = document.getElementById('serviceSelect');
+            const selectedOption = select.options[select.selectedIndex];
+            const basePrice = parseInt(selectedOption.getAttribute('data-price'), 10) || 15000;
+            
+            const urgencyRadio = document.querySelector('input[name="urgency"]:checked');
+            const multiplier = urgencyRadio ? parseFloat(urgencyRadio.value) : 1;
+
+            const finalPrice = Math.round((basePrice * multiplier) / 100) * 100;
+            document.getElementById('estimatedPrice').textContent = `от ${finalPrice.toLocaleString('ru-RU')} ₽`;
+        }
+
+        // Обработка отправки формы заказа
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+
+            const service = document.getElementById('serviceSelect').value;
+            const name = document.getElementById('clientName').value.trim();
+            const contact = document.getElementById('clientContact').value.trim();
+            const desc = document.getElementById('projectDesc').value.trim();
+            const price = document.getElementById('estimatedPrice').textContent;
+
+            const summaryBox = document.getElementById('orderSummaryBox');
+            summaryBox.innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-400">Услуга:</span> <strong class="text-white text-right">${service}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-400">Клиент:</span> <span class="text-white">${name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Контакт:</span> <span class="text-pulseCoral font-medium">${contact}</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Оценка бюджета:</span> <strong class="text-emerald-400">${price}</strong></div>
+                ${desc ? `<div class="pt-2 border-t border-white/10 text-xs text-slate-300"><span class="text-slate-500 block mb-1">Комментарий:</span>${desc}</div>` : ''}
+            `;
+
+            document.getElementById('orderFormContainer').classList.add('hidden');
+            document.getElementById('orderSuccessContainer').classList.remove('hidden');
+            document.getElementById('orderForm').reset();
+        }
+
+        // Предпросмотр кейса из портфолио
+        function openPortfolioModal(index) {
+            const item = portfolioCases[index];
+            if (!item) return;
+
+            const container = document.getElementById('portfolioModalContent');
+            container.innerHTML = `
+                <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-pulseCoral/15 text-pulseCoral border border-pulseCoral/30 mb-3">
+                    ${item.tag}
+                </span>
+                <h3 class="font-display font-extrabold text-2xl text-white mb-1">${item.title}</h3>
+                <p class="text-xs text-slate-400 mb-6">Клиент: ${item.client}</p>
+                
+                <div class="space-y-4 text-sm">
+                    <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
+                        <div class="text-xs font-semibold text-slate-400 uppercase mb-1">Задача</div>
+                        <p class="text-slate-200 leading-relaxed">${item.task}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-obsidian border border-white/10">
+                        <div class="text-xs font-semibold text-pulseIndigo uppercase mb-1">Решение и результат</div>
+                        <p class="text-slate-200 leading-relaxed">${item.result}</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                    <button onclick="closePortfolioModal(); openOrderModal('${item.serviceName}')" class="flex-1 btn-primary text-white font-semibold py-3.5 px-5 rounded-xl text-sm cursor-pointer">
+                        Заказать похожий проект
+                    </button>
+                    <button onclick="closePortfolioModal()" class="py-3.5 px-5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-semibold text-sm cursor-pointer">
+                        Закрыть
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById('portfolioModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePortfolioModal() {
+            const modal = document.getElementById('portfolioModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Закрытие модальных окон по клику на фон или Escape
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'orderModal') closeOrderModal();
+            if (e.target.id === 'portfolioModal') closePortfolioModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeOrderModal();
+                closePortfolioModal();
+            }
+        });
+
+        // Инициализация карточек при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices('all');
+        });
+    </script>
+</body>
+</html>
